@@ -1,9 +1,9 @@
 # Distant Terrain Render Fix
 This is a clientside SE plugin that removes vanilla terrain flattening on all planets.
 
-![Surface of a 2500KM Earth](screenshots/terraremake surface.jpg)
+![Surface of a 2500KM Earth](screenshots/"terraremake surface.jpg")
 
-![2500KM Earthlike as seen from sapce](screenshots/earthlike.jpg)
+![2500KM Earthlike as seen from space](screenshots/earthlike.jpg)
 
 Build on windows with .NET Framework MSbuild and Roslyn csc
 
