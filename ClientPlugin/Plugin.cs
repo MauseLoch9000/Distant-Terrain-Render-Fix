@@ -104,7 +104,6 @@ namespace DistantTerrainRenderFix
                 byte[] raw = File.ReadAllBytes(path);
                 if (Contract.Hash(raw) != SourceHash)
                     throw new NotSupportedException("unknown vertex template");
-                // Byte boundary immediately after the assignment in the SHA-256-pinned template.
                 const int insertAt = 12993;
                 var patch = Encoding.UTF8.GetBytes("\n\t\tspherizeScale *= 0.00f;");
                 var bytes = new byte[raw.Length + patch.Length];
