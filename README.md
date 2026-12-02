@@ -1,5 +1,5 @@
 # Distant Terrain Render Fix
-This is a clientside SE plugin that removes vanilla terrain flattening on all planets.
+This is a clientside SE plugin that removes distant terrain flattening on all planets.
 
 ![Surface of a 2500KM Earth](screenshots/terraremakesurface.jpg)
 
