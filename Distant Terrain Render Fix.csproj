@@ -1,0 +1,17 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Compiler Condition="'$(Compiler)' == ''">csc.exe</Compiler>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(GameBin)\0Harmony.dll</HarmonyDll>
+    <OutputPath Condition="'$(OutputPath)' == ''">$(MSBuildProjectDirectory)\release</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ClientPlugin\Contract.cs;ClientPlugin\Plugin.cs;ClientPlugin\Prism.cs" />
+    <Reference Include="$(GameBin)\VRage.dll;$(GameBin)\VRage.Library.dll;$(GameBin)\VRage.Render.dll;$(GameBin)\SharpDX.dll;$(GameBin)\netstandard.dll;$(HarmonyDll)" />
+    <Reference Include="$(FacadeDir)\System.Runtime.dll" Condition="'$(FacadeDir)' != ''" />
+  </ItemGroup>
+  <Target Name="Build">
+    <Error Condition="'$(GameBin)' == ''" Text="Set GameBin to the client Bin64 directory." />
+    <MakeDir Directories="$(OutputPath)" />
+    <Exec Command="&quot;$(Compiler)&quot; /nologo /target:library /platform:x64 /optimize+ /deterministic+ /debug- /out:&quot;$(OutputPath)\Distant Terrain Render Fix.dll&quot; @(Reference->'/r:&quot;%(FullPath)&quot;', ' ') @(Compile->'&quot;%(FullPath)&quot;', ' ')" />
+  </Target>
+</Project>
