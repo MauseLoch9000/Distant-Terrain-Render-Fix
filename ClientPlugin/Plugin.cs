@@ -14,11 +14,20 @@ namespace DistantTerrainRenderFix
     {
         const string Id = "DistantTerrainRenderFix";
         const string SourceHash = "f3117d8ec42afe2c5aca53f1d00959a3fe57cbf5e1e58c432cbca94f4a71cc1f";
+        static string Pin(string legacy, string interim)
+        {
+            return Environment.OSVersion.Platform == PlatformID.Win32NT && Environment.Version.Major == 10
+                && typeof(object).Assembly.GetName().Name == "System.Private.CoreLib" ? interim : legacy;
+        }
+
         static readonly string[] Pins =
         {
-            "6f81ac35bfb6bf03a62f8a0eb38a1b627bf8aa796e91d28b6edf6729f30ff774",
-            "cad07d0797a6be2e482a445c92fd138a91f321b53918c857188e7424a897c5b6",
-            "60116f7adfd62fd137c1749a0874ee535542b11587d0e184e848563ef42bdc9d",
+            Pin("6f81ac35bfb6bf03a62f8a0eb38a1b627bf8aa796e91d28b6edf6729f30ff774",
+                "bbe44b1b77bd57e0355f7c5670f79b132216b398f2410bb5342c72c025fb9d4f"),
+            Pin("cad07d0797a6be2e482a445c92fd138a91f321b53918c857188e7424a897c5b6",
+                "25c803d093d4474062b1d248ca1466c39398a3c34b95eb8a8d9fbd5dd5d48b31"),
+            Pin("60116f7adfd62fd137c1749a0874ee535542b11587d0e184e848563ef42bdc9d",
+                "0f24b74c712b9413d1c5314a554fb87c5faa28dc2a36c112f5516c67a6e00b3e"),
         };
         static readonly string[] MaterialNames =
         {

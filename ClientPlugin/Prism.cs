@@ -60,27 +60,32 @@ namespace DistantTerrainRenderFix
                     new[]
                     {
                         "CompileVertexBytecode",
-                        "b6c4579ce38692d9241f1d181a7559cb2634e6ce6edb44a8d71bc921801f3473"
+                        Pin("b6c4579ce38692d9241f1d181a7559cb2634e6ce6edb44a8d71bc921801f3473",
+                            "c67e3884602ceeb21789bec2c479c4f4a755fc55fd67a0d8d1071ca84b1e89f3")
                     },
                     new[]
                     {
                         "CompileBytecodeInternal",
-                        "6ead8ac50e04adebab6a878ef360589ff65142d5c265dbdd152f15c6cd3b8791"
+                        Pin("6ead8ac50e04adebab6a878ef360589ff65142d5c265dbdd152f15c6cd3b8791",
+                            "ac05b278e2dceed6184313dd777e7443e68df36c14a118212cc08c0e60f93d3e")
                     },
                     new[]
                     {
                         "TryLoadCachedBytecode",
-                        "4f6bf74e129f5102bd0f8ae7a4f6f592c2eaa7e83e656d89aedc2a55a57f5124"
+                        Pin("4f6bf74e129f5102bd0f8ae7a4f6f592c2eaa7e83e656d89aedc2a55a57f5124",
+                            "921761d18b4d8e4d99b34a2f92f7d99df4731d02aaa5aceff66b104ac3a83ed6")
                     },
                     new[]
                     {
                         "CacheBytecode",
-                        "2e3256acb494fb625f5921de91584fa7c8ac089544e320bb448f900ca72311e1"
+                        Pin("2e3256acb494fb625f5921de91584fa7c8ac089544e320bb448f900ca72311e1",
+                            "e3ea9f0ec1b694b95c59f7ca56cb70b4f6f3176dad54a99836362604ffd2c46f")
                     },
                     new[]
                     {
                         "Open",
-                        "74592222f6d0b690f6be7c1fae60d8adc557b2bb5b72be56edcd3f0a6d3f732c"
+                        Pin("74592222f6d0b690f6be7c1fae60d8adc557b2bb5b72be56edcd3f0a6d3f732c",
+                            "e0a160d2e956feac5a2fbb83c387be55ebf9e15e78cca96d48aef8b3f2a0aaa6")
                     }
                 }
 
