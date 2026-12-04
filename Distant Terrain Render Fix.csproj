@@ -5,7 +5,7 @@
     <OutputPath Condition="'$(OutputPath)' == ''">$(MSBuildProjectDirectory)\release</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="ClientPlugin\Contract.cs;ClientPlugin\Plugin.cs;ClientPlugin\Prism.cs" />
+    <Compile Include="ClientPlugin\Contract.cs;ClientPlugin\Linux.cs;ClientPlugin\Plugin.cs;ClientPlugin\Prism.cs;ClientPlugin\VertexTemplate.cs" />
     <Reference Include="$(GameBin)\VRage.dll;$(GameBin)\VRage.Library.dll;$(GameBin)\VRage.Render.dll;$(GameBin)\SharpDX.dll;$(GameBin)\netstandard.dll;$(HarmonyDll)" />
     <Reference Include="$(FacadeDir)\System.Runtime.dll" Condition="'$(FacadeDir)' != ''" />
   </ItemGroup>
@@ -15,3 +15,4 @@
     <Exec Command="&quot;$(Compiler)&quot; /nologo /target:library /platform:x64 /optimize+ /deterministic+ /debug- /out:&quot;$(OutputPath)\Distant Terrain Render Fix.dll&quot; @(Reference->'/r:&quot;%(FullPath)&quot;', ' ') @(Compile->'&quot;%(FullPath)&quot;', ' ')" />
   </Target>
 </Project>
+
