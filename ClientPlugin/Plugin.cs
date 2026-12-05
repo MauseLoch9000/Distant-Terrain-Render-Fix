@@ -118,10 +118,7 @@ namespace DistantTerrainRenderFix
             {
                 if (!NativeLinux && Environment.OSVersion.Platform != PlatformID.Win32NT) throw new NotSupportedException("unsupported platform");
                 var client = AppDomain.CurrentDomain.GetAssemblies().SingleOrDefault(x => x.GetName().Name == "SpaceEngineers");
-                if (client == null) throw new NotSupportedException("not SE1 client");
                 var bin = Path.GetDirectoryName(NativeLinux ? client.Location : typeof(VRageRender.MyRenderProxy).Assembly.Location);
-                if (!Environment.Is64BitProcess || !File.Exists(Path.Combine(bin, "SpaceEngineers.exe")))
-                    throw new NotSupportedException("not SE1 client");
                 var r = Assembly.Load("VRage.Render11");
                 var methods = Contract.Targets(r);
                 MethodInfo linuxRead = null;
@@ -140,7 +137,7 @@ namespace DistantTerrainRenderFix
                 string geom = Path.GetFullPath(Path.Combine(root, "Shaders", "Geometry"));
                 string path = Path.Combine(geom, "VertexTemplateBase.hlsli");
                 byte[] raw = File.ReadAllBytes(path);
-                if (NativeLinux && Contract.Hash(raw) != SourceHash) throw new NotSupportedException("unknown Linux vertex template");
+                if (NativeLinux && Contract.TextHash(raw) != SourceHash) throw new NotSupportedException("unknown Linux vertex template");
                 var bytes = VertexTemplate.Edit(raw);
                 var v = new Variant(path, Path.Combine(geom, "Materials"), bytes, raw, methods[1].DeclaringType.GetProperty("Target", BindingFlags.Public | BindingFlags.Static));
                 if (!Desktop(v)) throw new NotSupportedException("not desktop shader target");
@@ -158,7 +155,7 @@ namespace DistantTerrainRenderFix
             catch (Exception e)
             {
                 Dispose();
-                Log("inactive: " + (e is NotSupportedException ? e.Message : e.GetType().Name));
+                Log("inactive: " + (e is NotSupportedException ? e.Message : e.GetType().Name + ": " + e.Message));
             }
         }
 
