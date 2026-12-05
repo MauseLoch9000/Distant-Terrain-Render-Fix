@@ -1,6 +1,7 @@
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Compiler Condition="'$(Compiler)' == ''">csc.exe</Compiler>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And '$(PulsarRoot)' != ''">$(PulsarRoot)\Libraries\Legacy\0Harmony.dll</HarmonyDll>
     <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(GameBin)\0Harmony.dll</HarmonyDll>
     <OutputPath Condition="'$(OutputPath)' == ''">$(MSBuildProjectDirectory)\release</OutputPath>
   </PropertyGroup>
