@@ -137,7 +137,7 @@ namespace DistantTerrainRenderFix
                 string geom = Path.GetFullPath(Path.Combine(root, "Shaders", "Geometry"));
                 string path = Path.Combine(geom, "VertexTemplateBase.hlsli");
                 byte[] raw = File.ReadAllBytes(path);
-                if (NativeLinux && Contract.TextHash(raw) != SourceHash) throw new NotSupportedException("unknown Linux vertex template");
+                if (NativeLinux && Contract.Hash(raw) != SourceHash) throw new NotSupportedException("unknown Linux vertex template");
                 var bytes = VertexTemplate.Edit(raw);
                 var v = new Variant(path, Path.Combine(geom, "Materials"), bytes, raw, methods[1].DeclaringType.GetProperty("Target", BindingFlags.Public | BindingFlags.Static));
                 if (!Desktop(v)) throw new NotSupportedException("not desktop shader target");
